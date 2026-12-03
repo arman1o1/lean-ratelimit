@@ -1,0 +1,14 @@
+name = "lean-ratelimit"
+version = "0.1.0"
+defaultTargets = ["RateLimit", "lean-ratelimit"]
+
+[[lean_lib]]
+name = "RateLimit"
+
+[[lean_exe]]
+name = "lean-ratelimit"
+root = "Main"
+
+[[lean_exe]]
+name = "lean-ratelimit-tests"
+root = "Tests.Main"

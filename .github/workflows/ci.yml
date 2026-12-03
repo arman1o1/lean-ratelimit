@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build and verify Lean 4 proofs
+        uses: leanprover/lean-action@v1
+        with:
+          build-args: ""
+
+      - name: Run executable test suite
+        run: lake exe lean-ratelimit-tests
+
+      - name: Run CLI demo smoke test
+        run: lake exe lean-ratelimit demo
